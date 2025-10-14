@@ -28,7 +28,7 @@ public class ProductController {
     @GetMapping("/product/create")
     public String create(Model model) {
         model.addAttribute("product", new Product());
-        return "product/create";
+        return "product/form";
     }
 
     @PostMapping("/product/save")
@@ -37,7 +37,7 @@ public class ProductController {
         System.out.println(product);
         if (result.hasErrors()) {
             model.addAttribute("product", product);
-            return "product/create";
+            return "product/form";
         }
 
         productService.saveProduct(product);
@@ -54,7 +54,7 @@ public class ProductController {
     public String edit(@PathVariable Long id, Model model) {
         Product product = productService.getProductById(id);
         model.addAttribute("product", product);
-        return "product/edit";
+        return "product/form";
     }
 
 }

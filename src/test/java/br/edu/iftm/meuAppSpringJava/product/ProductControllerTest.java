@@ -111,7 +111,7 @@ public class ProductControllerTest {
                         .with(csrf())
                         .flashAttr("product", product))
                 .andExpect(status().isOk())
-                .andExpect(view().name("product/create"))
+                .andExpect(view().name("product/form"))
                 .andExpect(model().attributeHasErrors("product"));
 
         verify(productService, never()).saveProduct(any(Product.class));
