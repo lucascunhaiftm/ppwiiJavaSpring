@@ -80,12 +80,12 @@ public class ProductControllerTest {
 
     @Test
     @WithMockUser(username = "aluno@iftm.edu.br", authorities = { "Admin" })
-    @DisplayName("GET /product/create - Exibe formulário de criação")
+    @DisplayName("GET /product - Exibe link de acesso ao form de cadastro de produto")
     void testCreateFormAuthorizedUser() throws Exception {
-        mockMvc.perform(get("/product/create"))
+        when(productService.getAllProducts()).thenReturn(testCreateProductList());
+        mockMvc.perform(get("/product"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("product/create"))
-                .andExpect(model().attributeExists("product"))
+                .andExpect(view().name("product/index"))
                 .andExpect(content().string(containsString("Cadastrar Produto")));
     }
 
@@ -95,10 +95,9 @@ public class ProductControllerTest {
     void testCreateFormNotAuthorizedUser() throws Exception {
         when(productService.getAllProducts()).thenReturn(testCreateProductList());
        // Obter o HTML da página renderizada pelo controlador
-       mockMvc.perform(get("/product/create"))
+       mockMvc.perform(get("/product"))
             .andExpect(status().isOk())
-            .andExpect(view().name("product/create"))
-            .andExpect(model().attributeExists("product"))
+            .andExpect(view().name("product/index"))
             .andExpect(content().string(not(containsString("<a class=\"dropdown-item\" href=\"/product/create\">Cadastrar</a>"))));
     }
 
